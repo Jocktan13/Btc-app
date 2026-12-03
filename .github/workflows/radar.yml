@@ -1,7 +1,7 @@
 name: Radar Cripto 5m
 
 on:
-push:
+  push:
   workflow_dispatch:
   schedule:
     - cron: '*/5 * * * *'
