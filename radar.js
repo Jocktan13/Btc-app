@@ -54,7 +54,7 @@ async function executarVarredura() {
     } catch (e) {}
   }
 
-  if (sinais.length > 0) {
+  if (true) {
     await fetch(`https://ntfy.sh{TOPICO_NTFY}`, {
       method: 'POST',
       headers: {
