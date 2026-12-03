@@ -172,6 +172,31 @@ function detectarPadrao(velas, idx) {
   if (houveQuedaAntes && v.l <= min12 + medRng * 0.4 && pavioInf >= 0.48 && v.c >= v.o - rng * 0.15) return { tipo: 'DOT', curto: '🟢 Recuo', titulo: '🟢 PONTO VERDE' };
   return null;
 }
+
+function salvarNtfy() {
+  var val = document.getElementById('inpNtfy').value.trim();
+  localStorage.setItem('meu_topico_ntfy', val);
+}
+function enviarNtfy(titulo, msg) {
+  var topico = localStorage.getItem('meu_topico_ntfy') || '';
+  if (!topico) return;
+  try {
+    var u = ['https:/', 'ntfy.sh', topico].join('/');
+    fetch(u, {
+      method: 'POST',
+      headers: { 'Title': titulo, 'Priority': 'high', 'Tags': 'rotating_light' },
+      body: msg
+    });
+  } catch (e) {}
+}
+function testarNtfy() {
+  salvarNtfy();
+  var topico = localStorage.getItem('meu_topico_ntfy') || '';
+  if (!topico) { alert('Digite o nome do seu tópico ntfy primeiro.'); return; }
+  enviarNtfy('Teste Radar Cripto', 'Conexao OK! Voce recebera os alertas aqui.');
+  alert('Teste enviado para ntfy.sh/' + topico);
+}
+
 async function analisarTudo() {
   try {
     var resultados = await Promise.all(PARES.map(function(s) { return carregarPar(s); }));
@@ -239,6 +264,7 @@ async function analisarTudo() {
       if (timer && alertaChave !== chaveAtual) {
         beep();
         if (navigator.vibrate) navigator.vibrate([400, 150, 400]);
+        enviarNtfy('Radar Cripto 5m (' + segRest + 's)', 'Gatilho em: ' + nomes);
         alertaChave = chaveAtual;
       }
     } else {
@@ -259,6 +285,7 @@ function toggleLive() {
     b.className = 'btn btn-on';
   }
 }
+document.getElementById('inpNtfy').value = localStorage.getItem('meu_topico_ntfy') || '';
 desenharBotoes(); setInterval(tick, 1000); tick(); analisarTudo();
 </script>
 </body>
