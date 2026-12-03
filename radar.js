@@ -1,4 +1,4 @@
-Uconst TOPICO_NTFY = 'radar_cripto_jocktan_2026';
+YUconst TOPICO_NTFY = 'radar_cripto_jocktan_2026';
 const PARES = [
   'BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','AVAXUSDT','TRXUSDT','DOTUSDT',
   'LINKUSDT','MATICUSDT','SHIBUSDT','LTCUSDT','BCHUSDT','ATOMUSDT','UNIUSDT','NEARUSDT','APTUSDT','OPUSDT',
@@ -54,7 +54,7 @@ async function executarVarredura() {
     } catch (e) {}
   }
 
-  if (sinais.length > true) {
+  if (sinais.length > 0) {
     await fetch(`https://ntfy.sh{TOPICO_NTFY}`, {
       method: 'POST',
       headers: {
