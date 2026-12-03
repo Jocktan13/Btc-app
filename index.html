@@ -3,31 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radar Cripto 5m</title>
+<title>Radar Cripto 5m (30+ Pares)</title>
 <style>
   body { font-family: sans-serif; background: #0b0e11; color: #eaecef; margin: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; }
-  .card { background: #1e2329; border-radius: 12px; padding: 16px; width: 100%; max-width: 400px; margin-bottom: 12px; box-sizing: border-box; }
+  .card { background: #1e2329; border-radius: 12px; padding: 16px; width: 100%; max-width: 420px; margin-bottom: 12px; box-sizing: border-box; }
   .row { display: flex; justify-content: space-between; align-items: center; }
   h2 { margin: 0; color: #f0b90b; font-size: 1.05rem; }
   .timer { background: #2b3139; color: #f0b90b; padding: 4px 10px; border-radius: 6px; font-weight: bold; }
   .urgent { background: #4a1c24; color: #f6465d; border: 1px solid #f6465d; }
-  .coins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-  .cbtn { padding: 7px 4px; border-radius: 6px; border: 1px solid #2b3139; background: #161a1e; color: #848e9c; font-size: 0.78rem; font-weight: bold; cursor: pointer; position: relative; }
+  .add-row { display: flex; gap: 6px; margin-bottom: 10px; }
+  .inp { flex: 1; padding: 8px 10px; border-radius: 6px; border: 1px solid #2b3139; background: #161a1e; color: #eaecef; font-size: 0.85rem; text-transform: uppercase; }
+  .abtn { padding: 8px 12px; border-radius: 6px; border: none; background: #f0b90b; color: #0b0e11; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
+  .coins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; max-height: 135px; overflow-y: auto; margin-bottom: 10px; padding-right: 2px; }
+  .cbtn { padding: 6px 2px; border-radius: 6px; border: 1px solid #2b3139; background: #161a1e; color: #848e9c; font-size: 0.72rem; font-weight: bold; cursor: pointer; }
   .c-on { border-color: #f0b90b; color: #f0b90b; background: rgba(240,185,11,0.18); }
   .c-alert { border-color: #0ecb81; color: #fff; background: rgba(14,203,129,0.28); }
   .price { font-size: 1.85rem; font-weight: bold; margin: 6px 0; }
-  .alert { padding: 14px; border-radius: 10px; background: #161a1e; border: 1px solid #2b3139; font-size: 0.9rem; line-height: 1.45; margin-top: 8px; }
+  .alert { padding: 14px; border-radius: 10px; background: #161a1e; border: 1px solid #2b3139; font-size: 0.88rem; line-height: 1.45; margin-top: 8px; }
   .sig-green { border-color: #0ecb81; background: rgba(14,203,129,0.22); }
   .sig-red { border-color: #f6465d; background: rgba(246,70,93,0.22); }
   .sig-dot { border-color: #38bdf8; background: rgba(56,189,248,0.18); }
-  .scan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; font-size: 0.78rem; }
-  .scan-item { background: #161a1e; padding: 8px; border-radius: 6px; border: 1px solid #2b3139; display: flex; justify-content: space-between; cursor: pointer; }
+  .scan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; max-height: 170px; overflow-y: auto; margin-top: 8px; font-size: 0.74rem; }
+  .scan-item { background: #161a1e; padding: 6px 7px; border-radius: 6px; border: 1px solid #2b3139; display: flex; justify-content: space-between; cursor: pointer; }
+  .scan-hit { border-color: #0ecb81; background: rgba(14,203,129,0.12); }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
   .sbox { background: #161a1e; padding: 10px 4px; border-radius: 8px; border: 1px solid #2b3139; }
   .sval { font-size: 1.15rem; font-weight: bold; margin-bottom: 2px; }
   .spct { font-size: 0.8rem; font-weight: bold; color: #f0b90b; }
   .slbl { font-size: 0.72rem; color: #848e9c; }
-  .log { max-height: 120px; overflow-y: auto; margin-top: 8px; font-size: 0.8rem; color: #b7bdc6; }
+  .log { max-height: 115px; overflow-y: auto; margin-top: 8px; font-size: 0.8rem; color: #b7bdc6; }
   .log-item { padding: 6px 8px; border-bottom: 1px solid #2b3139; display: flex; justify-content: space-between; }
   .info { font-size: 0.78rem; color: #848e9c; margin-top: 6px; line-height: 1.4; }
   .btn { width: 100%; padding: 13px; border: none; border-radius: 8px; background: #f0b90b; color: #0b0e11; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
@@ -36,22 +40,19 @@
 </head>
 <body>
 <div class="card">
-  <div class="coins">
-    <button id="cBTCUSDT" class="cbtn c-on" onclick="setPar('BTCUSDT')">BTC/USDT</button>
-    <button id="cETHUSDT" class="cbtn" onclick="setPar('ETHUSDT')">ETH/USDT</button>
-    <button id="cSOLUSDT" class="cbtn" onclick="setPar('SOLUSDT')">SOL/USDT</button>
-    <button id="cBNBUSDT" class="cbtn" onclick="setPar('BNBUSDT')">BNB/USDT</button>
-    <button id="cXRPUSDT" class="cbtn" onclick="setPar('XRPUSDT')">XRP/USDT</button>
-    <button id="cDOGEUSDT" class="cbtn" onclick="setPar('DOGEUSDT')">DOGE/USDT</button>
+  <div class="add-row">
+    <input id="inpPar" class="inp" type="text" placeholder="Adicionar par (ex: PEPE ou SUIUSDT)">
+    <button class="abtn" onclick="adicionarPar()">+ Add</button>
   </div>
-  <div class="row"><h2 id="tituloPar">BTC/USDT • 5m (v18)</h2><div class="timer" id="relogio">00:00</div></div>
+  <div class="coins" id="listaBotoes"></div>
+  <div class="row"><h2 id="tituloPar">BTC/USDT • 5m (v20)</h2><div class="timer" id="relogio">00:00</div></div>
   <div class="price" id="preco">Carregando...</div>
-  <div class="info" id="status">Iniciando varredura nas 6 moedas...</div>
+  <div class="info" id="status">Iniciando varredura nos 30 pares...</div>
 </div>
 <div class="card">
-  <h2>🚨 Radar Ao Vivo (6 Moedas)</h2>
-  <div class="alert" id="alerta">Ative o Radar Automático abaixo para monitorar todas as 6 moedas com som e vibração.</div>
-  <div class="scan-grid" id="painel6"></div>
+  <h2 id="titRadar">🚨 Radar Ao Vivo (30 Pares)</h2>
+  <div class="alert" id="alerta">Ative o Radar Automático abaixo para monitorar todos os pares com som e vibração.</div>
+  <div class="scan-grid" id="painelTodos"></div>
 </div>
 <div class="card">
   <h2 id="titStats">📊 Acertos Hoje • BTC/USDT</h2>
@@ -65,18 +66,49 @@
   <h2>🕒 Últimos Sinais • Moeda Selecionada</h2>
   <div class="log" id="listaSinais">Carregando histórico...</div>
 </div>
-<div class="card"><button id="bLive" class="btn" onclick="toggleLive()">🔔 Ativar Radar 6 Moedas + Som</button></div>
+<div class="card"><button id="bLive" class="btn" onclick="toggleLive()">🔔 Ativar Radar Geral + Som</button></div>
 <script>
+var PARES_PADRAO = [
+  'BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','AVAXUSDT','TRXUSDT','DOTUSDT',
+  'LINKUSDT','MATICUSDT','SHIBUSDT','LTCUSDT','BCHUSDT','ATOMUSDT','UNIUSDT','NEARUSDT','APTUSDT','OPUSDT',
+  'ARBUSDT','FILUSDT','INJUSDT','SUIUSDT','SEIUSDT','TIAUSDT','RENDERUSDT','FETUSDT','PEPEUSDT','WIFUSDT'
+];
+var extras = JSON.parse(localStorage.getItem('meus_pares_v20') || '[]');
+var PARES = PARES_PADRAO.concat(extras);
 var timer = null, par = 'BTCUSDT', segRest = 300, ultBloco = null, alertaChave = '';
-var PARES = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT'];
 
+function desenharBotoes(ativosMap) {
+  var html = '';
+  for (var i = 0; i < PARES.length; i++) {
+    var s = PARES[i];
+    var cls = s === par ? 'cbtn c-on' : (ativosMap && ativosMap[s] ? 'cbtn c-alert' : 'cbtn');
+    html += '<button class="' + cls + '" onclick="setPar(\'' + s + '\')">' + s.replace('USDT', '') + '</button>';
+  }
+  document.getElementById('listaBotoes').innerHTML = html;
+  document.getElementById('titRadar').innerText = '🚨 Radar Ao Vivo (' + PARES.length + ' Pares)';
+}
+async function adicionarPar() {
+  var inp = document.getElementById('inpPar');
+  var val = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!val) return;
+  if (!val.endsWith('USDT')) val += 'USDT';
+  if (PARES.indexOf(val) !== -1) { inp.value = ''; setPar(val); return; }
+  try {
+    var teste = await carregarPar(val);
+    if (!teste || teste.length < 5) throw new Error('Par inválido');
+    extras.push(val);
+    localStorage.setItem('meus_pares_v20', JSON.stringify(extras));
+    PARES.push(val);
+    inp.value = '';
+    setPar(val);
+  } catch (e) {
+    alert('Par ' + val + ' não encontrado na Binance.');
+  }
+}
 function setPar(p) {
   par = p;
-  for (var i = 0; i < PARES.length; i++) {
-    var b = document.getElementById('c' + PARES[i]);
-    b.className = PARES[i] === p ? 'cbtn c-on' : 'cbtn';
-  }
-  document.getElementById('tituloPar').innerText = p.replace('USDT', '/USDT') + ' • 5m (v18)';
+  desenharBotoes();
+  document.getElementById('tituloPar').innerText = p.replace('USDT', '/USDT') + ' • 5m (v20)';
   document.getElementById('titStats').innerText = '📊 Acertos Hoje • ' + p.replace('USDT', '/USDT');
   analisarTudo();
 }
@@ -99,7 +131,7 @@ function tick() {
   ultBloco = bloco;
 }
 function usd(v) {
-  var dec = v < 1 ? 5 : (v < 10 ? 4 : 2);
+  var dec = v < 0.001 ? 8 : (v < 1 ? 5 : (v < 10 ? 4 : 2));
   return 'US$ ' + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 function horaStr(ms) {
@@ -111,13 +143,16 @@ async function carregarPar(simbolo) {
   var u = new URL(['https:/', 'data-api.binance.vision', 'api', 'v3', 'klines'].join('/'));
   u.searchParams.set('symbol', simbolo); u.searchParams.set('interval', '5m');
   u.searchParams.set('startTime', String(ini)); u.searchParams.set('limit', '1000');
-  var r = await fetch(u.toString()), j = await r.json();
+  var r = await fetch(u.toString());
+  if (!r.ok) return null;
+  var j = await r.json();
+  if (!Array.isArray(j)) return null;
   return j.map(function(v) {
     return { t: v.at(0), o: parseFloat(v.at(1)), h: parseFloat(v.at(2)), l: parseFloat(v.at(3)), c: parseFloat(v.at(4)), vol: parseFloat(v.at(5)) };
   });
 }
 function detectarPadrao(velas, idx) {
-  if (idx < 12) return null;
+  if (!velas || idx < 12) return null;
   var v = velas[idx], ant = velas[idx - 1], slice12 = velas.slice(idx - 12, idx);
   var somaRng = 0, somaVol = 0, max12 = -Infinity, min12 = Infinity;
   for (var i = 0; i < slice12.length; i++) {
@@ -126,42 +161,35 @@ function detectarPadrao(velas, idx) {
     if (slice12[i].l < min12) min12 = slice12[i].l;
   }
   var medRng = somaRng / 12, medVol = somaVol / 12;
-  var rng = Math.max(v.h - v.l, 0.000001), corpo = Math.abs(v.c - v.o), pctCorpo = corpo / rng;
+  var rng = Math.max(v.h - v.l, 0.00000001), corpo = Math.abs(v.c - v.o), pctCorpo = corpo / rng;
   var pavioInf = (Math.min(v.o, v.c) - v.l) / rng;
   var houveQuedaAntes = (max12 - min12) >= medRng * 2.8 && ant.c < max12 - (max12 - min12) * 0.55;
-
-  if (v.c > v.o && rng >= medRng * 1.15 && pctCorpo >= 0.65 && v.vol >= medVol * 1.25) {
-    return { tipo: 'UP', curto: '🚀 Alta', titulo: '🚀 BOA SUBIDA', desc: 'Impulso comprador forte + pico de volume' };
-  }
-  if (v.c < v.o && rng >= medRng * 1.15 && pctCorpo >= 0.65 && v.vol >= medVol * 1.25) {
-    return { tipo: 'DN', curto: '🔻 Queda', titulo: '🔻 BOA QUEDA', desc: 'Pressão vendedora forte + pico de volume' };
-  }
-  if (houveQuedaAntes && v.l <= min12 + medRng * 0.4 && pavioInf >= 0.48 && v.c >= v.o - rng * 0.15) {
-    return { tipo: 'DOT', curto: '🟢 Recuo', titulo: '🟢 PONTO VERDE', desc: 'Defesa de fundo / pavio comprador após queda' };
-  }
+  if (v.c > v.o && rng >= medRng * 1.15 && pctCorpo >= 0.65 && v.vol >= medVol * 1.25) return { tipo: 'UP', curto: '🚀 Alta', titulo: '🚀 BOA SUBIDA' };
+  if (v.c < v.o && rng >= medRng * 1.15 && pctCorpo >= 0.65 && v.vol >= medVol * 1.25) return { tipo: 'DN', curto: '🔻 Queda', titulo: '🔻 BOA QUEDA' };
+  if (houveQuedaAntes && v.l <= min12 + medRng * 0.4 && pavioInf >= 0.48 && v.c >= v.o - rng * 0.15) return { tipo: 'DOT', curto: '🟢 Recuo', titulo: '🟢 PONTO VERDE' };
   return null;
 }
 async function analisarTudo() {
   try {
-    var promessas = PARES.map(function(s) { return carregarPar(s); });
-    var resultados = await Promise.all(promessas);
+    var resultados = await Promise.all(PARES.map(function(s) { return carregarPar(s); }));
     var bloco = Math.floor(Date.now() / 300000);
-    var alertasAtivos = [], gridHtml = '';
+    var alertasAtivos = [], gridHtml = '', ativosMap = {};
 
     for (var pIdx = 0; pIdx < PARES.length; pIdx++) {
-      var simb = PARES[pIdx], velas = resultados[pIdx], ult = velas.length - 1;
+      var simb = PARES[pIdx], velas = resultados[pIdx];
+      if (!velas || velas.length < 15) continue;
+      var ult = velas.length - 1;
       var sigAt = detectarPadrao(velas, ult), sigAnt = detectarPadrao(velas, ult - 1);
-      var btn = document.getElementById('c' + simb);
+      var hit = false;
 
       if (sigAt && segRest <= 75) {
         alertasAtivos.push({ simb: simb, sig: sigAt });
-        if (simb !== par) btn.className = 'cbtn c-alert';
-      } else if (simb !== par) {
-        btn.className = 'cbtn';
+        ativosMap[simb] = true;
+        hit = true;
       }
 
-      var statusCurto = sigAt ? sigAt.curto : (sigAnt ? '✅ ' + sigAnt.curto : 'Normal');
-      gridHtml += '<div class="scan-item" onclick="setPar(\'' + simb + '\')"><strong>' + simb.replace('USDT', '') + '</strong><span>' + statusCurto + '</span></div>';
+      var statusCurto = sigAt ? sigAt.curto : (sigAnt ? '✅ ' + sigAnt.curto : '--');
+      gridHtml += '<div class="scan-item' + (hit ? ' scan-hit' : '') + '" onclick="setPar(\'' + simb + '\')"><strong>' + simb.replace('USDT', '') + '</strong><span>' + statusCurto + '</span></div>';
 
       if (simb === par) {
         document.getElementById('preco').innerText = usd(velas[ult].c);
@@ -191,18 +219,19 @@ async function analisarTudo() {
           }
           boxLog.innerHTML = html;
         }
-        document.getElementById('status').innerText = 'Binance • Varredura 6 moedas ativa (' + ult + ' velas hoje)';
+        document.getElementById('status').innerText = 'Binance • Varredura ' + PARES.length + ' pares ativa (' + ult + ' velas hoje)';
       }
     }
 
-    document.getElementById('painel6').innerHTML = gridHtml;
+    desenharBotoes(ativosMap);
+    document.getElementById('painelTodos').innerHTML = gridHtml;
     var box = document.getElementById('alerta');
 
     if (alertasAtivos.length > 0) {
       var primeiro = alertasAtivos[0];
       var nomes = alertasAtivos.map(function(a) { return a.simb.replace('USDT', '') + ' (' + a.sig.curto + ')'; }).join(', ');
       box.className = primeiro.sig.tipo === 'UP' ? 'alert sig-green' : (primeiro.sig.tipo === 'DN' ? 'alert sig-red' : 'alert sig-dot');
-      box.innerHTML = '<strong>🚨 OPORTUNIDADE (' + segRest + 's para fechar)!</strong><br>Ativos em gatilho: <strong>' + nomes + '</strong>. Toque na moeda para ver.';
+      box.innerHTML = '<strong>🚨 OPORTUNIDADE (' + segRest + 's para fechar)!</strong><br>Ativos em gatilho: <strong>' + nomes + '</strong>.';
       var chaveAtual = bloco + '_' + nomes;
       if (timer && alertaChave !== chaveAtual) {
         beep();
@@ -211,23 +240,23 @@ async function analisarTudo() {
       }
     } else {
       box.className = 'alert';
-      box.innerHTML = '📡 Monitorando as <strong>6 moedas</strong> em tempo real... Nenhuma entrada nos últimos 75s no momento.';
+      box.innerHTML = '📡 Monitorando <strong>' + PARES.length + ' pares</strong> em tempo real... Nenhuma entrada nos últimos 75s.';
     }
   } catch (e) { document.getElementById('status').innerText = 'Erro: ' + e.message; }
 }
 
 function toggleLive() {
   var b = document.getElementById('bLive');
-  if (timer) { clearInterval(timer); timer = null; b.innerText = '🔔 Ativar Radar 6 Moedas + Som'; b.className = 'btn'; }
+  if (timer) { clearInterval(timer); timer = null; b.innerText = '🔔 Ativar Radar Geral + Som'; b.className = 'btn'; }
   else {
     beep();
     analisarTudo();
-    timer = setInterval(analisarTudo, 4000);
-    b.innerText = '🔊 Varredura 6 Moedas Ativa (4s)';
+    timer = setInterval(analisarTudo, 6000);
+    b.innerText = '🔊 Varredura Geral Ativa (6s)';
     b.className = 'btn btn-on';
   }
 }
-setInterval(tick, 1000); tick(); analisarTudo();
+desenharBotoes(); setInterval(tick, 1000); tick(); analisarTudo();
 </script>
 </body>
 </html>
