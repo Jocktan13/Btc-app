@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cripto 5m Fibo</title>
+<title>Radar Cripto 5m</title>
 <style>
   body { font-family: sans-serif; background: #0b0e11; color: #eaecef; margin: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; }
   .card { background: #1e2329; border-radius: 12px; padding: 16px; width: 100%; max-width: 400px; margin-bottom: 12px; box-sizing: border-box; }
@@ -12,31 +12,25 @@
   .timer { background: #2b3139; color: #f0b90b; padding: 4px 10px; border-radius: 6px; font-weight: bold; }
   .urgent { background: #4a1c24; color: #f6465d; border: 1px solid #f6465d; }
   .coins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-  .cbtn { padding: 7px 4px; border-radius: 6px; border: 1px solid #2b3139; background: #161a1e; color: #848e9c; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
+  .cbtn { padding: 7px 4px; border-radius: 6px; border: 1px solid #2b3139; background: #161a1e; color: #848e9c; font-size: 0.78rem; font-weight: bold; cursor: pointer; position: relative; }
   .c-on { border-color: #f0b90b; color: #f0b90b; background: rgba(240,185,11,0.18); }
-  .price { font-size: 1.85rem; font-weight: bold; margin: 8px 0; }
-  .modes { display: flex; gap: 8px; margin-top: 10px; }
-  .mbtn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #2b3139; background: #161a1e; color: #848e9c; font-weight: bold; cursor: pointer; }
-  .up-on { border-color: #0ecb81; color: #0ecb81; background: rgba(14,203,129,0.15); }
-  .dn-on { border-color: #f6465d; color: #f6465d; background: rgba(246,70,93,0.15); }
-  .f-tabs { display: flex; gap: 6px; margin-top: 10px; }
-  .ftab { flex: 1; padding: 7px 4px; border-radius: 6px; border: 1px solid #2b3139; background: #161a1e; color: #848e9c; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
-  .ftab-on { border-color: #f0b90b; color: #f0b90b; background: rgba(240,185,11,0.15); }
-  .alert { padding: 12px; border-radius: 8px; background: #161a1e; border: 1px solid #2b3139; font-size: 0.88rem; line-height: 1.4; margin-top: 8px; }
-  .trig-up { border-color: #0ecb81; background: rgba(14,203,129,0.22); }
-  .trig-dn { border-color: #f6465d; background: rgba(246,70,93,0.22); }
-  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; font-size: 0.84rem; }
-  .fitem { background: #161a1e; padding: 7px 9px; border-radius: 6px; display: flex; justify-content: space-between; }
-  .fhi { border-left: 3px solid #f0b90b; background: #252a32; }
-  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; text-align: center; }
-  .sbox { background: #161a1e; padding: 10px 6px; border-radius: 8px; border: 1px solid #2b3139; }
-  .sval { font-size: 1.3rem; font-weight: bold; color: #eaecef; margin-bottom: 2px; }
-  .slbl { font-size: 0.75rem; color: #848e9c; }
-  .bar { display: flex; height: 20px; border-radius: 6px; overflow: hidden; margin: 10px 0; background: #2b3139; }
-  .bup { background: #0ecb81; transition: width 0.4s; }
-  .bdn { background: #f6465d; transition: width 0.4s; }
-  .info { font-size: 0.8rem; color: #848e9c; margin-top: 6px; line-height: 1.4; }
-  .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #f0b90b; color: #0b0e11; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
+  .c-alert { border-color: #0ecb81; color: #fff; background: rgba(14,203,129,0.28); }
+  .price { font-size: 1.85rem; font-weight: bold; margin: 6px 0; }
+  .alert { padding: 14px; border-radius: 10px; background: #161a1e; border: 1px solid #2b3139; font-size: 0.9rem; line-height: 1.45; margin-top: 8px; }
+  .sig-green { border-color: #0ecb81; background: rgba(14,203,129,0.22); }
+  .sig-red { border-color: #f6465d; background: rgba(246,70,93,0.22); }
+  .sig-dot { border-color: #38bdf8; background: rgba(56,189,248,0.18); }
+  .scan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; font-size: 0.78rem; }
+  .scan-item { background: #161a1e; padding: 8px; border-radius: 6px; border: 1px solid #2b3139; display: flex; justify-content: space-between; cursor: pointer; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+  .sbox { background: #161a1e; padding: 10px 4px; border-radius: 8px; border: 1px solid #2b3139; }
+  .sval { font-size: 1.15rem; font-weight: bold; margin-bottom: 2px; }
+  .spct { font-size: 0.8rem; font-weight: bold; color: #f0b90b; }
+  .slbl { font-size: 0.72rem; color: #848e9c; }
+  .log { max-height: 120px; overflow-y: auto; margin-top: 8px; font-size: 0.8rem; color: #b7bdc6; }
+  .log-item { padding: 6px 8px; border-bottom: 1px solid #2b3139; display: flex; justify-content: space-between; }
+  .info { font-size: 0.78rem; color: #848e9c; margin-top: 6px; line-height: 1.4; }
+  .btn { width: 100%; padding: 13px; border: none; border-radius: 8px; background: #f0b90b; color: #0b0e11; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
   .btn-on { background: #0ecb81; color: #fff; }
 </style>
 </head>
@@ -50,73 +44,49 @@
     <button id="cXRPUSDT" class="cbtn" onclick="setPar('XRPUSDT')">XRP/USDT</button>
     <button id="cDOGEUSDT" class="cbtn" onclick="setPar('DOGEUSDT')">DOGE/USDT</button>
   </div>
-  <div class="row"><h2 id="tituloPar">BTC/USDT • 5m (v15)</h2><div class="timer" id="relogio">00:00</div></div>
+  <div class="row"><h2 id="tituloPar">BTC/USDT • 5m (v18)</h2><div class="timer" id="relogio">00:00</div></div>
   <div class="price" id="preco">Carregando...</div>
-  <div class="info" id="status">Buscando estrutura de ondas...</div>
-  <div class="modes">
-    <button id="bAlta" class="mbtn up-on" onclick="setDir('ALTA')">▲ Buscar ALTA</button>
-    <button id="bBaixa" class="mbtn" onclick="setDir('BAIXA')">▼ Buscar BAIXA</button>
+  <div class="info" id="status">Iniciando varredura nas 6 moedas...</div>
+</div>
+<div class="card">
+  <h2>🚨 Radar Ao Vivo (6 Moedas)</h2>
+  <div class="alert" id="alerta">Ative o Radar Automático abaixo para monitorar todas as 6 moedas com som e vibração.</div>
+  <div class="scan-grid" id="painel6"></div>
+</div>
+<div class="card">
+  <h2 id="titStats">📊 Acertos Hoje • BTC/USDT</h2>
+  <div class="grid3">
+    <div class="sbox"><div class="sval" id="nDot" style="color:#38bdf8">0</div><div class="spct" id="pDot">0%</div><div class="slbl">🟢 Ponto Verde<br>(Recuo/Fundo)</div></div>
+    <div class="sbox"><div class="sval" id="nUp" style="color:#0ecb81">0</div><div class="spct" id="pUp">0%</div><div class="slbl">🚀 Boa Subida<br>(Força+Vol)</div></div>
+    <div class="sbox"><div class="sval" id="nDn" style="color:#f6465d">0</div><div class="spct" id="pDn">0%</div><div class="slbl">🔻 Boa Queda<br>(Força+Vol)</div></div>
   </div>
 </div>
 <div class="card">
-  <h2>⚡ Radar de Ciclo & Price Action</h2>
-  <div class="alert" id="alerta">Analisando estrutura do movimento...</div>
+  <h2>🕒 Últimos Sinais • Moeda Selecionada</h2>
+  <div class="log" id="listaSinais">Carregando histórico...</div>
 </div>
-<div class="card">
-  <h2>📐 Fibonacci da Última Perna Real</h2>
-  <div class="fgrid">
-    <div class="fitem"><span>0% (Extremo):</span><strong id="f0">--</strong></div>
-    <div class="fitem fhi"><span>38.2%:</span><strong id="f382">--</strong></div>
-    <div class="fitem"><span>50.0%:</span><strong id="f50">--</strong></div>
-    <div class="fitem fhi"><span>61.8%:</span><strong id="f618">--</strong></div>
-    <div class="fitem" style="grid-column: span 2;"><span>100% (Base):</span><strong id="f100">--</strong></div>
-  </div>
-</div>
-<div class="card">
-  <h2>📊 Estatísticas por Nível (Sessão)</h2>
-  <div class="f-tabs">
-    <button id="tTODOS" class="ftab ftab-on" onclick="setFibo('TODOS')">Todos</button>
-    <button id="t382" class="ftab" onclick="setFibo('38.2%')">38.2%</button>
-    <button id="t500" class="ftab" onclick="setFibo('50.0%')">50.0%</button>
-    <button id="t618" class="ftab" onclick="setFibo('61.8%')">61.8%</button>
-  </div>
-  <div class="sgrid">
-    <div class="sbox"><div class="sval" id="cntToques">0</div><div class="slbl" id="lblToques">Ciclos + 1ª Verde</div></div>
-    <div class="sbox"><div class="sval" id="cntSeq" style="color:#0ecb81">0</div><div class="slbl" id="lblSeq">2ª Vela Verde</div></div>
-  </div>
-  <div class="row" style="font-weight:bold; font-size:0.9rem; margin-top:12px;">
-    <span style="color:#0ecb81" id="pAlta">Alta: 50%</span>
-    <span style="color:#f6465d" id="pBaixa">Baixa: 50%</span>
-  </div>
-  <div class="bar"><div class="bup" id="barU" style="width:50%"></div><div class="bdn" id="barD" style="width:50%"></div></div>
-  <div class="info" id="detalhes">Aguardando dados...</div>
-</div>
-<div class="card"><button id="bLive" class="btn" onclick="toggleLive()">Ativar Tempo Real (3s)</button></div>
+<div class="card"><button id="bLive" class="btn" onclick="toggleLive()">🔔 Ativar Radar 6 Moedas + Som</button></div>
 <script>
-var timer = null, par = 'BTCUSDT', dir = 'ALTA', fiboFiltro = 'TODOS', segRest = 300, ultBloco = null, vibBloco = null;
+var timer = null, par = 'BTCUSDT', segRest = 300, ultBloco = null, alertaChave = '';
+var PARES = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT'];
+
 function setPar(p) {
   par = p;
-  var lista = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT'];
-  for (var i = 0; i < lista.length; i++) {
-    document.getElementById('c' + lista[i]).className = lista[i] === p ? 'cbtn c-on' : 'cbtn';
+  for (var i = 0; i < PARES.length; i++) {
+    var b = document.getElementById('c' + PARES[i]);
+    b.className = PARES[i] === p ? 'cbtn c-on' : 'cbtn';
   }
-  document.getElementById('tituloPar').innerText = p.replace('USDT', '/USDT') + ' • 5m (v15)';
-  document.getElementById('preco').innerText = 'Carregando...';
-  analisar();
+  document.getElementById('tituloPar').innerText = p.replace('USDT', '/USDT') + ' • 5m (v18)';
+  document.getElementById('titStats').innerText = '📊 Acertos Hoje • ' + p.replace('USDT', '/USDT');
+  analisarTudo();
 }
-function setDir(d) {
-  dir = d;
-  document.getElementById('bAlta').className = d === 'ALTA' ? 'mbtn up-on' : 'mbtn';
-  document.getElementById('bBaixa').className = d === 'BAIXA' ? 'mbtn dn-on' : 'mbtn';
-  analisar();
-}
-function setFibo(f) {
-  fiboFiltro = f;
-  document.getElementById('tTODOS').className = f === 'TODOS' ? 'ftab ftab-on' : 'ftab';
-  document.getElementById('t382').className = f === '38.2%' ? 'ftab ftab-on' : 'ftab';
-  document.getElementById('t500').className = f === '50.0%' ? 'ftab ftab-on' : 'ftab';
-  document.getElementById('t618').className = f === '61.8%' ? 'ftab ftab-on' : 'ftab';
-  analisar();
+function beep() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(920, ctx.currentTime);
+    g.gain.setValueAtTime(0.25, ctx.currentTime); osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.35);
+  } catch (e) {}
 }
 function tick() {
   var agora = Date.now(), bloco = Math.floor(agora / 300000), rest = 300000 - (agora % 300000);
@@ -124,165 +94,140 @@ function tick() {
   var m = String(Math.floor(rest / 60000)).padStart(2, '0'), s = String(Math.floor((rest % 60000) / 1000)).padStart(2, '0');
   var el = document.getElementById('relogio');
   el.innerText = m + ':' + s;
-  el.className = segRest <= 90 ? 'timer urgent' : 'timer';
-  if (ultBloco !== null && bloco !== ultBloco) setTimeout(analisar, 1200);
+  el.className = segRest <= 75 ? 'timer urgent' : 'timer';
+  if (ultBloco !== null && bloco !== ultBloco) setTimeout(analisarTudo, 1200);
   ultBloco = bloco;
 }
 function usd(v) {
   var dec = v < 1 ? 5 : (v < 10 ? 4 : 2);
   return 'US$ ' + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
-async function carregar() {
+function horaStr(ms) {
+  var d = new Date(ms);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+async function carregarPar(simbolo) {
   var d = new Date(), ini = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 0, 0, 0);
   var u = new URL(['https:/', 'data-api.binance.vision', 'api', 'v3', 'klines'].join('/'));
-  u.searchParams.set('symbol', par); u.searchParams.set('interval', '5m');
+  u.searchParams.set('symbol', simbolo); u.searchParams.set('interval', '5m');
   u.searchParams.set('startTime', String(ini)); u.searchParams.set('limit', '1000');
   var r = await fetch(u.toString()), j = await r.json();
-  return j.map(function(v) { return { o: parseFloat(v.at(1)), h: parseFloat(v.at(2)), l: parseFloat(v.at(3)), c: parseFloat(v.at(4)) }; });
+  return j.map(function(v) {
+    return { t: v.at(0), o: parseFloat(v.at(1)), h: parseFloat(v.at(2)), l: parseFloat(v.at(3)), c: parseFloat(v.at(4)), vol: parseFloat(v.at(5)) };
+  });
 }
-function montarFibo(base, extremo) {
-  var amp = extremo - base;
-  return dir === 'ALTA'
-    ? { base: base, ext: extremo, amp: amp, f382: extremo - amp * 0.382, f50: extremo - amp * 0.5, f618: extremo - amp * 0.618 }
-    : { base: base, ext: extremo, amp: base - extremo, f382: extremo + (base - extremo) * 0.382, f50: extremo + (base - extremo) * 0.5, f618: extremo + (base - extremo) * 0.618 };
-}
-function tocouFibo(v, n, filtro) {
-  var tol = n.amp * 0.025;
-  var lv = [{ k: '38.2%', p: n.f382 }, { k: '50.0%', p: n.f50 }, { k: '61.8%', p: n.f618 }];
-  for (var i = 0; i < lv.length; i++) {
-    if (filtro && filtro !== 'TODOS' && lv[i].k !== filtro) continue;
-    if (dir === 'ALTA' && v.l <= lv[i].p + tol && v.h >= lv[i].p - tol) return lv[i].k;
-    if (dir === 'BAIXA' && v.h >= lv[i].p - tol && v.l <= lv[i].p + tol) return lv[i].k;
+function detectarPadrao(velas, idx) {
+  if (idx < 12) return null;
+  var v = velas[idx], ant = velas[idx - 1], slice12 = velas.slice(idx - 12, idx);
+  var somaRng = 0, somaVol = 0, max12 = -Infinity, min12 = Infinity;
+  for (var i = 0; i < slice12.length; i++) {
+    somaRng += (slice12[i].h - slice12[i].l); somaVol += slice12[i].vol;
+    if (slice12[i].h > max12) max12 = slice12[i].h;
+    if (slice12[i].l < min12) min12 = slice12[i].l;
+  }
+  var medRng = somaRng / 12, medVol = somaVol / 12;
+  var rng = Math.max(v.h - v.l, 0.000001), corpo = Math.abs(v.c - v.o), pctCorpo = corpo / rng;
+  var pavioInf = (Math.min(v.o, v.c) - v.l) / rng;
+  var houveQuedaAntes = (max12 - min12) >= medRng * 2.8 && ant.c < max12 - (max12 - min12) * 0.55;
+
+  if (v.c > v.o && rng >= medRng * 1.15 && pctCorpo >= 0.65 && v.vol >= medVol * 1.25) {
+    return { tipo: 'UP', curto: '🚀 Alta', titulo: '🚀 BOA SUBIDA', desc: 'Impulso comprador forte + pico de volume' };
+  }
+  if (v.c < v.o && rng >= medRng * 1.15 && pctCorpo >= 0.65 && v.vol >= medVol * 1.25) {
+    return { tipo: 'DN', curto: '🔻 Queda', titulo: '🔻 BOA QUEDA', desc: 'Pressão vendedora forte + pico de volume' };
+  }
+  if (houveQuedaAntes && v.l <= min12 + medRng * 0.4 && pavioInf >= 0.48 && v.c >= v.o - rng * 0.15) {
+    return { tipo: 'DOT', curto: '🟢 Recuo', titulo: '🟢 PONTO VERDE', desc: 'Defesa de fundo / pavio comprador após queda' };
   }
   return null;
 }
-function checkPAForte(v, ant, mediaRng) {
-  var rng = Math.max(v.h - v.l, 0.000001);
-  if (rng < mediaRng * 0.85) return null;
-  var corpo = Math.abs(v.c - v.o), pctCorpo = corpo / rng;
-  if (dir === 'ALTA') {
-    var verde = v.c > v.o, pavioInf = (Math.min(v.o, v.c) - v.l) / rng;
-    if (verde && v.c > Math.max(ant.o, ant.c) && pctCorpo >= 0.60) return 'Engolfo de Alta claro';
-    if (pavioInf >= 0.55 && v.c >= v.o) return 'Martelo forte (rejeição clara)';
-    if (verde && pctCorpo >= 0.72) return 'Vela de força compradora';
-    return null;
-  } else {
-    var verm = v.c < v.o, pavioSup = (v.h - Math.max(v.o, v.c)) / rng;
-    if (verm && v.c < Math.min(ant.o, ant.c) && pctCorpo >= 0.60) return 'Engolfo de Baixa claro';
-    if (pavioSup >= 0.55 && v.c <= v.o) return 'Estrela Cadente (rejeição clara)';
-    if (verm && pctCorpo >= 0.72) return 'Vela de força vendedora';
-    return null;
-  }
-}
-function simularCiclos(velas) {
-  var soma = 0;
-  for (var i = 0; i < velas.length; i++) soma += (velas[i].h - velas[i].l);
-  var mediaRng = soma / Math.max(velas.length, 1);
-  var minImpulso = mediaRng * 2.5;
-  var primeira = velas.at(0);
-  var base = dir === 'ALTA' ? primeira.l : primeira.h;
-  var ext = dir === 'ALTA' ? primeira.h : primeira.l;
-  var fase = 'BUSCANDO_IMPULSO', fiboAtiva = null, gat = 0, cont = 0;
-  var ultimoEstado = { fase: fase, fibo: null, zona: null };
-  for (var k = 1; k < velas.length; k++) {
-    var v = velas[k], ant = velas[k - 1], ehAtual = (k === velas.length - 1);
-    if (dir === 'ALTA') {
-      if (fase === 'BUSCANDO_IMPULSO') {
-        if (v.l < base) { base = v.l; ext = v.h; }
-        if (v.h > ext) ext = v.h;
-        if ((ext - base) >= minImpulso && v.c < ext - (ext - base) * 0.22) { fiboAtiva = montarFibo(base, ext); fase = 'AGUARDANDO_RETRACAO'; }
-      } else if (fase === 'AGUARDANDO_RETRACAO') {
-        if (v.h > ext) { ext = v.h; fiboAtiva = montarFibo(base, ext); }
-        if (v.l < base) { base = v.l; ext = v.h; fase = 'BUSCANDO_IMPULSO'; fiboAtiva = null; }
-        else if (fiboAtiva) {
-          var z = tocouFibo(v, fiboAtiva, fiboFiltro);
-          if (!ehAtual && z && v.c > v.o) {
-            gat++; if (k + 1 < velas.length && velas[k + 1].c > velas[k + 1].o) cont++;
-            fase = 'CICLO_ENCERRADO'; base = v.l; ext = v.h;
-          }
-        }
-      } else if (fase === 'CICLO_ENCERRADO') {
-        if (v.l < base) base = v.l; if (v.h > ext) ext = v.h;
-        if ((ext - base) >= minImpulso && v.c < ext - (ext - base) * 0.22) { fiboAtiva = montarFibo(base, ext); fase = 'AGUARDANDO_RETRACAO'; }
-      }
-    } else {
-      if (fase === 'BUSCANDO_IMPULSO') {
-        if (v.h > base) { base = v.h; ext = v.l; }
-        if (v.l < ext) ext = v.l;
-        if ((base - ext) >= minImpulso && v.c > ext + (base - ext) * 0.22) { fiboAtiva = montarFibo(base, ext); fase = 'AGUARDANDO_RETRACAO'; }
-      } else if (fase === 'AGUARDANDO_RETRACAO') {
-        if (v.l < ext) { ext = v.l; fiboAtiva = montarFibo(base, ext); }
-        if (v.h > base) { base = v.h; ext = v.l; fase = 'BUSCANDO_IMPULSO'; fiboAtiva = null; }
-        else if (fiboAtiva) {
-          var zB = tocouFibo(v, fiboAtiva, fiboFiltro);
-          if (!ehAtual && zB && v.c < v.o) {
-            gat++; if (k + 1 < velas.length && velas[k + 1].c < velas[k + 1].o) cont++;
-            fase = 'CICLO_ENCERRADO'; base = v.h; ext = v.l;
-          }
-        }
-      } else if (fase === 'CICLO_ENCERRADO') {
-        if (v.h > base) base = v.h; if (v.l < ext) ext = v.l;
-        if ((base - ext) >= minImpulso && v.c > ext + (base - ext) * 0.22) { fiboAtiva = montarFibo(base, ext); fase = 'AGUARDANDO_RETRACAO'; }
-      }
-    }
-    if (ehAtual) {
-      var zAt = fiboAtiva ? (tocouFibo(v, fiboAtiva, fiboFiltro) || tocouFibo(ant, fiboAtiva, fiboFiltro)) : null;
-      ultimoEstado = { fase: fase, fibo: fiboAtiva, zona: zAt, pa: checkPAForte(v, ant, mediaRng) };
-    }
-  }
-  return { gat: gat, cont: cont, estado: ultimoEstado };
-}
-async function analisar() {
+async function analisarTudo() {
   try {
-    var velas = await carregar();
-    document.getElementById('preco').innerText = usd(velas[velas.length - 1].c);
-    var res = simularCiclos(velas), st = res.estado, n = st.fibo, box = document.getElementById('alerta');
-    if (n) {
-      document.getElementById('f0').innerText = usd(n.ext); document.getElementById('f382').innerText = usd(n.f382);
-      document.getElementById('f50').innerText = usd(n.f50); document.getElementById('f618').innerText = usd(n.f618); document.getElementById('f100').innerText = usd(n.base);
-    } else {
-      document.getElementById('f0').innerText = '--'; document.getElementById('f382').innerText = '--';
-      document.getElementById('f50').innerText = '--'; document.getElementById('f618').innerText = '--'; document.getElementById('f100').innerText = '--';
+    var promessas = PARES.map(function(s) { return carregarPar(s); });
+    var resultados = await Promise.all(promessas);
+    var bloco = Math.floor(Date.now() / 300000);
+    var alertasAtivos = [], gridHtml = '';
+
+    for (var pIdx = 0; pIdx < PARES.length; pIdx++) {
+      var simb = PARES[pIdx], velas = resultados[pIdx], ult = velas.length - 1;
+      var sigAt = detectarPadrao(velas, ult), sigAnt = detectarPadrao(velas, ult - 1);
+      var btn = document.getElementById('c' + simb);
+
+      if (sigAt && segRest <= 75) {
+        alertasAtivos.push({ simb: simb, sig: sigAt });
+        if (simb !== par) btn.className = 'cbtn c-alert';
+      } else if (simb !== par) {
+        btn.className = 'cbtn';
+      }
+
+      var statusCurto = sigAt ? sigAt.curto : (sigAnt ? '✅ ' + sigAnt.curto : 'Normal');
+      gridHtml += '<div class="scan-item" onclick="setPar(\'' + simb + '\')"><strong>' + simb.replace('USDT', '') + '</strong><span>' + statusCurto + '</span></div>';
+
+      if (simb === par) {
+        document.getElementById('preco').innerText = usd(velas[ult].c);
+        var cDot = 0, okDot = 0, cUp = 0, okUp = 0, cDn = 0, okDn = 0, hist = [];
+        for (var k = 12; k < ult - 1; k++) {
+          var sig = detectarPadrao(velas, k), prox = velas[k + 1];
+          if (!sig) continue;
+          if (sig.tipo === 'DOT') { cDot++; if (prox.c >= prox.o) okDot++; }
+          if (sig.tipo === 'UP') { cUp++; if (prox.c > prox.o) okUp++; }
+          if (sig.tipo === 'DN') { cDn++; if (prox.c < prox.o) okDn++; }
+          hist.push({ hora: horaStr(velas[k].t), titulo: sig.titulo, preco: usd(velas[k].c) });
+        }
+        document.getElementById('nDot').innerText = cDot;
+        document.getElementById('pDot').innerText = cDot > 0 ? Math.round((okDot / cDot) * 100) + '% acerto' : '--';
+        document.getElementById('nUp').innerText = cUp;
+        document.getElementById('pUp').innerText = cUp > 0 ? Math.round((okUp / cUp) * 100) + '% acerto' : '--';
+        document.getElementById('nDn').innerText = cDn;
+        document.getElementById('pDn').innerText = cDn > 0 ? Math.round((okDn / cDn) * 100) + '% acerto' : '--';
+
+        var boxLog = document.getElementById('listaSinais');
+        if (hist.length === 0) {
+          boxLog.innerHTML = '<div class="info">Nenhum sinal forte hoje em ' + simb.replace('USDT', '') + '.</div>';
+        } else {
+          var html = '';
+          for (var h = hist.length - 1; h >= Math.max(0, hist.length - 8); h--) {
+            html += '<div class="log-item"><span><strong>' + hist[h].hora + '</strong> • ' + hist[h].titulo + '</span><span>' + hist[h].preco + '</span></div>';
+          }
+          boxLog.innerHTML = html;
+        }
+        document.getElementById('status').innerText = 'Binance • Varredura 6 moedas ativa (' + ult + ' velas hoje)';
+      }
     }
-    if (st.fase !== 'AGUARDANDO_RETRACAO') {
-      box.className = 'alert';
-      box.innerHTML = '⏸️ <strong>Ciclo em pausa natural:</strong> Mercado lateral ou sem nova pernada de impulso em ' + par.replace('USDT', '') + '. Aguardando nova pernada antes de buscar retração.';
-    } else if (st.zona && st.pa && segRest <= 90) {
-      box.className = dir === 'ALTA' ? 'alert trig-up' : 'alert trig-dn';
-      box.innerHTML = '<strong>🚨 UMA PROVÁVEL BOA ENTRADA (' + segRest + 's)!</strong><br>Fibo <strong>' + st.zona + '</strong> • ' + st.pa + '.';
-      var b = Math.floor(Date.now() / 300000);
-      if (vibBloco !== b && navigator.vibrate) { navigator.vibrate(400); vibBloco = b; }
-    } else if (st.zona && st.pa) {
-      box.className = 'alert';
-      box.innerHTML = '👀 <strong>Formando sinal (' + st.zona + '):</strong> ' + st.pa + '. Aguardando últimos 90s (' + segRest + 's).';
-    } else if (st.zona) {
-      box.className = 'alert';
-      box.innerHTML = '🎯 Retração na <strong>Fibo ' + st.zona + '</strong>. Aguardando vela forte de ' + dir + '.';
+
+    document.getElementById('painel6').innerHTML = gridHtml;
+    var box = document.getElementById('alerta');
+
+    if (alertasAtivos.length > 0) {
+      var primeiro = alertasAtivos[0];
+      var nomes = alertasAtivos.map(function(a) { return a.simb.replace('USDT', '') + ' (' + a.sig.curto + ')'; }).join(', ');
+      box.className = primeiro.sig.tipo === 'UP' ? 'alert sig-green' : (primeiro.sig.tipo === 'DN' ? 'alert sig-red' : 'alert sig-dot');
+      box.innerHTML = '<strong>🚨 OPORTUNIDADE (' + segRest + 's para fechar)!</strong><br>Ativos em gatilho: <strong>' + nomes + '</strong>. Toque na moeda para ver.';
+      var chaveAtual = bloco + '_' + nomes;
+      if (timer && alertaChave !== chaveAtual) {
+        beep();
+        if (navigator.vibrate) navigator.vibrate([400, 150, 400]);
+        alertaChave = chaveAtual;
+      }
     } else {
       box.className = 'alert';
-      box.innerHTML = '📈 Pernada ativa! Aguardando retração até <strong>38.2%</strong> (' + usd(n.f382) + ') ou <strong>61.8%</strong> (' + usd(n.f618) + ').';
+      box.innerHTML = '📡 Monitorando as <strong>6 moedas</strong> em tempo real... Nenhuma entrada nos últimos 75s no momento.';
     }
-    document.getElementById('cntToques').innerText = res.gat;
-    document.getElementById('cntSeq').innerText = res.cont;
-    document.getElementById('cntSeq').style.color = dir === 'ALTA' ? '#0ecb81' : '#f6465d';
-    document.getElementById('lblToques').innerText = dir === 'ALTA' ? 'Ciclos + 1ª Verde' : 'Ciclos + 1ª Vermelha';
-    document.getElementById('lblSeq').innerText = dir === 'ALTA' ? '2ª Vela Verde' : '2ª Vela Vermelha';
-    var pAlvo = res.gat > 0 ? (res.cont / res.gat) * 100 : 50, pU = dir === 'ALTA' ? pAlvo : 100 - pAlvo, pD = 100 - pU;
-    document.getElementById('pAlta').innerText = 'Alta: ' + pU.toFixed(1) + '%'; document.getElementById('pBaixa').innerText = 'Baixa: ' + pD.toFixed(1) + '%';
-    document.getElementById('barU').style.width = pU + '%'; document.getElementById('barD').style.width = pD + '%';
-    document.getElementById('status').innerText = 'Binance (' + par + ') • ' + (velas.length - 1) + ' velas fechadas desde 00:00 UTC';
-    var txtNivel = fiboFiltro === 'TODOS' ? 'todos os níveis' : 'Fibo ' + fiboFiltro;
-    document.getElementById('detalhes').innerText = res.gat > 0
-      ? 'Ciclos naturais em ' + txtNivel + ': de ' + res.gat + ' pernadas com retração + 1ª vela, ' + res.cont + ' tiveram continuação (' + pAlvo.toFixed(1) + '%).'
-      : 'Nenhum ciclo completo em ' + txtNivel + ' na sessão de hoje.';
   } catch (e) { document.getElementById('status').innerText = 'Erro: ' + e.message; }
 }
+
 function toggleLive() {
   var b = document.getElementById('bLive');
-  if (timer) { clearInterval(timer); timer = null; b.innerText = 'Ativar Tempo Real (3s)'; b.className = 'btn'; }
-  else { analisar(); timer = setInterval(analisar, 3000); b.innerText = 'Tempo Real Ativo (3s)'; b.className = 'btn btn-on'; }
+  if (timer) { clearInterval(timer); timer = null; b.innerText = '🔔 Ativar Radar 6 Moedas + Som'; b.className = 'btn'; }
+  else {
+    beep();
+    analisarTudo();
+    timer = setInterval(analisarTudo, 4000);
+    b.innerText = '🔊 Varredura 6 Moedas Ativa (4s)';
+    b.className = 'btn btn-on';
+  }
 }
-setInterval(tick, 1000); tick(); analisar();
+setInterval(tick, 1000); tick(); analisarTudo();
 </script>
 </body>
 </html>
