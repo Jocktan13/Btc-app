@@ -40,7 +40,10 @@
 </head>
 <body>
 <div class="card">
-  <div class="add-row">
+    <div class="add-row">
+    <input id="inpNtfy" class="inp" style="text-transform:none" type="text" placeholder="Tópico ntfy (ex: radar_jocktan)" onchange="salvarNtfy()">
+    <button class="abtn" onclick="testarNtfy()">Testar</button>
+  </div>
     <input id="inpPar" class="inp" type="text" placeholder="Adicionar par (ex: PEPE ou SUIUSDT)">
     <button class="abtn" onclick="adicionarPar()">+ Add</button>
   </div>
